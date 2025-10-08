@@ -1,7 +1,7 @@
 Deployment Guide
 ================
 
-This guide covers local, staging, and production deployment for MAUA SACCO.
+This guide covers local, staging, and production deployment for 4.N.T.E SACCO.
 
 
 Local development

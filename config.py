@@ -7,7 +7,7 @@ class Config:
     SECRET_KEY = 'be8b97bc83215c5b8b661e27a8f2e2635eba3e6d7b2b387812e170f221fdb393'  # Generated secure key
     
     # Database settings
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'postgresql://postgres:postgres@localhost/maua-db'
+    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or 'postgresql://db_4nte_db_46ie_user:O2FdHpSl8B7XpF36PDOs3U8AjhBH7oPF@dpg-d3j5rjggjchc73ep31q0-a.oregon-postgres.render.com/db_4nte_db_46ie?sslmode=require'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # Database connection pooling for memory optimization
@@ -69,7 +69,7 @@ class DevelopmentConfig(Config):
         logging.getLogger('sqlalchemy.engine').setLevel(logging.WARNING)
         
         # File handler for application logs
-        file_handler = RotatingFileHandler('logs/maua.log', maxBytes=10240, backupCount=10)
+        file_handler = RotatingFileHandler('logs/4nte.log', maxBytes=10240, backupCount=10)
         file_handler.setFormatter(logging.Formatter(
             '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'))
         file_handler.setLevel(logging.INFO)
@@ -77,7 +77,7 @@ class DevelopmentConfig(Config):
         # Add handlers to the root logger
         app.logger.addHandler(file_handler)
         app.logger.setLevel(logging.INFO)
-        app.logger.info('Maua Sacco startup')
+        app.logger.info('4.N.T.E Sacco startup')
 
 
 class TestingConfig(Config):

@@ -1,7 +1,7 @@
 Architecture Overview
 =====================
 
-This document explains the overall architecture, modules, data models, and key flows of the MAUA SACCO system.
+This document explains the overall architecture, modules, data models, and key flows of the 4.N.T.E SACCO system.
 
 
 Application core

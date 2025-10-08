@@ -46,10 +46,10 @@ def _send_email_fallback(phone_number: str, message: str, user_email: str = None
             return True
         
         msg = Message(
-            subject="MAUA SHARK - SMS Notification",
+            subject="4.N.T.E SACCO - SMS Notification",
             recipients=[email_address],
             body=f"SMS intended for {phone_number}:\n\n{message}",
-            sender=current_app.config.get('MAIL_DEFAULT_SENDER', 'noreply@mauashark.com')
+            sender=current_app.config.get('MAIL_DEFAULT_SENDER', 'noreply@4ntesacco.co.ke')
         )
         
         # Use the global mail instance

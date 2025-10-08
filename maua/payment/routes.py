@@ -161,11 +161,11 @@ def mpesa_callback():
                         try:
                             from maua.notifications.sms import send_sms
                             msg_sender = (
-                                f"Maua Shark: Parcel {parcel.ref_code} payment confirmed from {parcel.origin_name} to {parcel.destination_name}. "
+                                f"4.N.T.E Sacco: Parcel {parcel.ref_code} payment confirmed from {parcel.origin_name} to {parcel.destination_name}. "
                                 f"Receiver: {parcel.receiver_name} ({parcel.receiver_phone}). Price KES {parcel.price}."
                             )
                             msg_receiver = (
-                                f"Maua Shark: A parcel for you ({parcel.receiver_name}) payment confirmed. Ref {parcel.ref_code}. "
+                                f"4.N.T.E Sacco: A parcel for you ({parcel.receiver_name}) payment confirmed. Ref {parcel.ref_code}. "
                                 f"From {parcel.sender_name} ({parcel.sender_phone}) to be sent to {parcel.destination_name}."
                             )
                             send_sms(parcel.sender_phone, msg_sender, user_email=payment.user.email)

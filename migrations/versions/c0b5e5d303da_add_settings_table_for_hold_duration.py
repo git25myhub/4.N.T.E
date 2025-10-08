@@ -24,8 +24,13 @@ def upgrade():
     sa.Column('updated_at', sa.DateTime(), nullable=True),
     sa.PrimaryKeyConstraint('key')
     )
-    with op.batch_alter_table('bookings', schema=None) as batch_op:
-        batch_op.add_column(sa.Column('hold_expires_at', sa.DateTime(), nullable=True))
+    # Add bookings.hold_expires_at only if it does not already exist
+    bind = op.get_bind()
+    inspector = sa.inspect(bind)
+    booking_columns = {col['name'] for col in inspector.get_columns('bookings')}
+    if 'hold_expires_at' not in booking_columns:
+        with op.batch_alter_table('bookings', schema=None) as batch_op:
+            batch_op.add_column(sa.Column('hold_expires_at', sa.DateTime(), nullable=True))
 
     with op.batch_alter_table('tickets', schema=None) as batch_op:
         batch_op.alter_column('status',
@@ -41,9 +46,13 @@ def downgrade():
         batch_op.alter_column('status',
                existing_type=sa.VARCHAR(length=20),
                nullable=False)
-
-    with op.batch_alter_table('bookings', schema=None) as batch_op:
-        batch_op.drop_column('hold_expires_at')
+    # Drop bookings.hold_expires_at only if it exists
+    bind = op.get_bind()
+    inspector = sa.inspect(bind)
+    booking_columns = {col['name'] for col in inspector.get_columns('bookings')}
+    if 'hold_expires_at' in booking_columns:
+        with op.batch_alter_table('bookings', schema=None) as batch_op:
+            batch_op.drop_column('hold_expires_at')
 
     op.drop_table('settings')
     # ### end Alembic commands ###

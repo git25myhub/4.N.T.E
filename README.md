@@ -1,4 +1,4 @@
-MAUA SACCO
+4.N.T.E SACCO
 =================================
 
 All-in-one bus booking and parcel management system built with Flask. It provides:
@@ -181,6 +181,6 @@ Security notes
 License
 -------
 
-Proprietary — internal use for MAUA SACCO unless otherwise agreed.
+Proprietary — internal use for 4.N.T.E SACCO unless otherwise agreed.
 
 

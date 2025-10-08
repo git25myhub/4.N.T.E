@@ -84,7 +84,7 @@ def bookings_update_status(booking_id: int):
         try:
             if new_status == 'checked_in':
                 msg = (
-                    f"Maua Shark: Thank you {booking.passenger_name} for boarding. "
+                    f"4.N.T.E Sacco: Thank you {booking.passenger_name} for boarding. "
                     f"Trip {booking.trip.route.origin.town}->{booking.trip.route.destination.town}. "
                     f"Seat {booking.seat_number}. We wish you a safe journey."
                 )
@@ -93,8 +93,8 @@ def bookings_update_status(booking_id: int):
                 send_sms(booking.passenger_phone, msg, user_email=user_email)
             elif new_status == 'completed':
                 msg = (
-                    f"Maua Shark: Trip completed. Thank you for traveling with us, {booking.passenger_name}. "
-                    f"We appreciate you and welcome you to ride with MAUA SHARK again."
+                    f"4.N.T.E Sacco: Trip completed. Thank you for traveling with us, {booking.passenger_name}. "
+                    f"We appreciate you and welcome you to ride with 4.N.T.E again."
                 )
                 # Get user email from booking if available
                 user_email = booking.user.email if booking.user and hasattr(booking.user, 'email') else None
@@ -144,25 +144,25 @@ def parcels_update_status(parcel_id: int):
             
             if new_status == 'pending':
                 msg = (
-                    f"Maua Shark: Parcel {parcel.ref_code} is pending dispatch from {parcel.origin_name}."
+                    f"4.N.T.E Sacco: Parcel {parcel.ref_code} is pending dispatch from {parcel.origin_name}."
                 )
                 send_sms(parcel.sender_phone, msg, user_email=user_email)
             elif new_status == 'in_transit':
                 msg_sender = (
-                    f"Maua Shark: Parcel {parcel.ref_code} now in transit to {parcel.destination_name}."
+                    f"4.N.T.E Sacco: Parcel {parcel.ref_code} now in transit to {parcel.destination_name}."
                 )
                 msg_receiver = (
-                    f"Maua Shark: You will receive parcel {parcel.ref_code} from {parcel.sender_name}. "
+                    f"4.N.T.E Sacco: You will receive parcel {parcel.ref_code} from {parcel.sender_name}. "
                     f"It is now in transit to {parcel.destination_name}."
                 )
                 send_sms(parcel.sender_phone, msg_sender, user_email=user_email)
                 send_sms(parcel.receiver_phone, msg_receiver, user_email=user_email)
             elif new_status == 'delivered':
                 msg_sender = (
-                    f"Maua Shark: Parcel {parcel.ref_code} delivered to {parcel.receiver_name}. Thank you!"
+                    f"4.N.T.E Sacco: Parcel {parcel.ref_code} delivered to {parcel.receiver_name}. Thank you!"
                 )
                 msg_receiver = (
-                    f"Maua Shark: Parcel {parcel.ref_code} received. Thank you for choosing Maua Shark."
+                    f"4.N.T.E Sacco: Parcel {parcel.ref_code} received. Thank you for choosing 4.N.T.E."
                 )
                 send_sms(parcel.sender_phone, msg_sender, user_email=user_email)
                 send_sms(parcel.receiver_phone, msg_receiver, user_email=user_email)
@@ -210,7 +210,7 @@ def parcels_assign_tracking(parcel_id: int):
             if details:
                 info = ", ".join(details)
                 msg_sender = (
-                    f"Maua Shark: Parcel {parcel.ref_code} assigned to {info}. Track with your reference code."
+                    f"4.N.T.E Sacco: Parcel {parcel.ref_code} assigned to {info}. Track with your reference code."
                 )
                 user_email = None
                 if parcel.created_by:
@@ -297,8 +297,8 @@ def trips_update_status(trip_id: int):
                     b.status = 'completed'
                     try:
                         msg = (
-                            f"Maua Shark: Trip completed. Thank you for traveling with us, {b.passenger_name}. "
-                            f"We appreciate you and welcome you to ride with MAUA SHARK again."
+                            f"4.N.T.E Sacco: Trip completed. Thank you for traveling with us, {b.passenger_name}. "
+                            f"We appreciate you and welcome you to ride with 4.N.T.E again."
                         )
                         user_email = b.user.email if b.user and hasattr(b.user, 'email') else None
                         send_sms(b.passenger_phone, msg, user_email=user_email)
